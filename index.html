@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Friends of the Buckhead Library | Atlanta, GA</title>
+  <meta name="description" content="Friends of Buckhead Library Inc. is a 501(c)(3) volunteer nonprofit supporting the Buckhead Branch of the Fulton County Library System since 1929." />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --surface-alt: #f3ede2;
+      --primary: #1b4332;
+      --primary-light: #2d6a4f;
+      --accent: #b45309;
+      --accent-bg: #fef3c7;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #e5dfd5;
+      --radius: 12px;
+      --max-w: 980px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      color: var(--primary);
+      line-height: 1.25;
+    }
+
+    a {
+      color: var(--primary-light);
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      color: var(--primary);
+    }
+
+    .container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 16px 0;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      letter-spacing: 0.2px;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: #e5efe9;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #1b4332 0%, #24553f 100%);
+      color: #ffffff;
+      padding: 56px 0 64px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f3ede2;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      letter-spacing: 0.3px;
+    }
+
+    .hero h1 {
+      color: #ffffff;
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      margin-bottom: 16px;
+      max-width: 720px;
+    }
+
+    .hero p {
+      color: #e2ece6;
+      font-size: 1.1rem;
+      max-width: 660px;
+      margin-bottom: 28px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #f3ede2;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+
+    /* Sections */
+    main section {
+      padding: 48px 0;
+    }
+
+    main section + section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    /* Book Sale Banner */
+    .sale-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 4px 18px rgba(27, 67, 50, 0.06);
+    }
+
+    .sale-tag {
+      display: inline-block;
+      background: var(--accent-bg);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .sale-card h2 {
+      font-size: 1.65rem;
+      margin-bottom: 14px;
+    }
+
+    .sale-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin: 18px 0;
+    }
+
+    .sale-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .sale-box strong {
+      display: block;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .sale-note {
+      font-size: 0.93rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Cards Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Board Table / List */
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .board-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .board-role {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .board-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Visit Branch */
+    .visit-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .visit-box h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+    }
+
+    .hours-list {
+      list-style: none;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .hours-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #d8e6de;
+      padding: 28px 0;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    footer a {
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#">Friends of the Buckhead Library</a>
+      <nav aria-label="Main navigation">
+        <a href="#book-sale">Book Sale</a>
+        <a href="#about">About</a>
+        <a href="#board">Leadership</a>
+        <a href="#visit">Visit the Library</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Supporting Buckhead Branch Library Since 1929 • 501(c)(3) Nonprofit</span>
+      <h1>Friends of the Buckhead Library</h1>
+      <p>
+        An independently operated volunteer organization dedicated to supporting the Buckhead Branch of the
+        Fulton County Library System through book sales, fundraising, and community engagement.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#book-sale">Upcoming January Book Sale</a>
+        <a class="btn btn-outline" href="https://www.fulcolibrary.org/locations/buckhd/" target="_blank" rel="noopener noreferrer">
+          Buckhead Branch Library Website &#8599;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="book-sale">
+      <div class="container">
+        <div class="sale-card">
+          <span class="sale-tag">Upcoming Event</span>
+          <h2>Winter Book Sale — January 30 &amp; 31, 2027</h2>
+          <p>
+            Join us at the Buckhead Branch Library for our next community book sale! Every purchase helps fund
+            library programs, children's and adult activities, and additional resources for our branch.
+          </p>
+          <div class="sale-grid">
+            <div class="sale-box">
+              <strong>Friday, January 30, 2027</strong>
+              <span>10:00 AM – 4:00 PM</span>
+            </div>
+            <div class="sale-box">
+              <strong>Saturday, January 31, 2027</strong>
+              <span>10:00 AM – 3:00 PM</span>
+            </div>
+            <div class="sale-box">
+              <strong>Location</strong>
+              <span>Buckhead Branch Library<br />269 Buckhead Ave. NE, Atlanta, GA 30305</span>
+            </div>
+          </div>
+          <p class="sale-note">
+            <strong>Volunteers:</strong> Setup begins Thursday, January 28 (with select hours Wednesday, January 27 as
+            meeting rooms are available), and takedown follows immediately after closing on Saturday at 3:00 PM.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">What We Do</h2>
+        <p class="section-lead">
+          Friends of Buckhead Library Inc. is a registered 501(c)(3) nonprofit organization that has championed
+          reading, learning, and community connection in Buckhead since 1929.
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Book Sales &amp; Lobby Shelves</h3>
+            <p>
+              We organize seasonal community book sales and maintain ongoing book shelves inside the branch, giving
+              donated books a second home at affordable prices.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Funding Branch Programs</h3>
+            <p>
+              Proceeds from our book sales and fundraising directly support children's storytimes, adult programs,
+              and special resources for the Buckhead Branch Library.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Community Volunteering</h3>
+            <p>
+              Neighbors come together to sort donated books, set up and staff our book sales, and advocate for a
+              vibrant neighborhood library.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="board">
+      <div class="container">
+        <h2 class="section-title">Board &amp; Leadership</h2>
+        <p class="section-lead">
+          Incoming Board of Directors taking office January 1, 2027, alongside our book sale leadership.
+        </p>
+        <div class="board-grid">
+          <div class="board-item">
+            <div class="board-role">Co-President (Incoming)</div>
+            <div class="board-name">Laurie Weinstein</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">VP &amp; Treasurer (Incoming)</div>
+            <div class="board-name">David Weinstein</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">Co-Vice President</div>
+            <div class="board-name">Susan Wiesick</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">Co-Vice President</div>
+            <div class="board-name">Leslie Gerber</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">Secretary</div>
+            <div class="board-name">Cal Shepard</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">Current President &amp; 501(c)(3) Filings</div>
+            <div class="board-name">Josh Taylor</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">January Book Sale Chair</div>
+            <div class="board-name">Betty Slater</div>
+          </div>
+          <div class="board-item">
+            <div class="board-role">Book Sale Outreach</div>
+            <div class="board-name">Tesia Ruch</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <h2 class="section-title">Visit the Buckhead Branch Library</h2>
+        <p class="section-lead">
+          Part of the Fulton County Library System. Visit the official branch page for catalog access, events, and
+          holiday hours.
+        </p>
+        <div class="visit-box">
+          <div>
+            <h3>Location &amp; Contact</h3>
+            <p>
+              <strong>Buckhead Branch Library</strong><br />
+              269 Buckhead Ave. NE<br />
+              Atlanta, GA 30305
+            </p>
+            <p style="margin-top: 10px;">
+              <strong>Branch Phone:</strong> <a href="tel:+14046137350">(404) 613-7350</a>
+            </p>
+            <p style="margin-top: 14px;">
+              <a href="https://www.fulcolibrary.org/locations/buckhd/" target="_blank" rel="noopener noreferrer">
+                Visit Buckhead Branch on fulcolibrary.org &#8599;
+              </a>
+            </p>
+          </div>
+          <div>
+            <h3>Branch Hours</h3>
+            <ul class="hours-list">
+              <li><span>Monday – Tuesday</span><span>10:00 AM – 8:00 PM</span></li>
+              <li><span>Wednesday – Saturday</span><span>10:00 AM – 6:00 PM</span></li>
+              <li><span>Sunday</span><span>Closed</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>Friends of Buckhead Library Inc.</strong> &bull; 501(c)(3) Nonprofit Organization &bull; Supporting the
+        <a href="https://www.fulcolibrary.org/locations/buckhd/" target="_blank" rel="noopener noreferrer">Buckhead Branch Library</a>
+        since 1929
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
